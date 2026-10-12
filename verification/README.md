@@ -1,44 +1,52 @@
-# 前后端全链路验收（2026-10-04）
+# 当前实现验证与 GitHub 发布记录
 
-## GitHub 发布范围
+最新整理日期：2026-10-12。当前入口为语义化模块、LangGraph 单行动循环和原生 Function Calling，示例模型为 DeepSeek 官方 `deepseek-v4-pro`。持久恢复由应用层协议承担。
 
-仓库包含完整源码、固定输入、数据库结构、依赖锁文件、测试、验证脚本、实施文档及 JSON 验收报告。关键验收日志随仓库发布；浏览器临时目录、运行日志、数据库存储和 `.env` 密钥配置保留在本机。复现时复制 `.env.example` 并填写自己的凭据。源码中的旧 MySQL 默认密码已移除，数据库密码须显式配置。
+## 2026-10-12 发布前复核
 
-发布准备阶段执行配置与健康关系审核回归：`pytest tests/test_config_defaults.py tests/b1/test_health_relation_audit.py -q`，12 项通过。此结果补充下方既有全链路验收记录。
+本次发布前重新执行后端回归、前端测试、构建、Ruff 和不变量追踪校验；没有重新运行真实模型浏览器全量验收。
 
-## 当前唯一运行配置
+| 检查 | 本次结果 | 证据 |
+|---|---|---|
+| 完整非 live 后端 | 1614 passed、3 skipped、5 deselected；1 条依赖弃用 warning，112.51 秒 | [发布前后端日志](artifacts/github-publish-backend-2026-10-12.log) |
+| 前端单元测试 | 7 个文件、80 项通过，2.83 秒 | [前端日志](artifacts/github-publish-frontend-2026-10-12.log) |
+| 前端生产构建 | 成功，742ms | [构建日志](artifacts/github-publish-build-2026-10-12.log) |
+| 静态检查 | `ruff check src tests scripts db` 通过 | [发布汇总](artifacts/github-publish-summary-2026-10-12.json) |
+| 不变量追踪 | `TRACEABILITY_OK` | [发布汇总](artifacts/github-publish-summary-2026-10-12.json) |
 
-- API：`http://127.0.0.1:8003`；用户前端：`http://127.0.0.1:5174`。
-- 编排：LangGraph + 持久化 v2 协议；当前官方 DeepSeek 模型 `deepseek-v4-pro`。
-- MySQL 3309 / food_agent_v2_h07、Redis 6382 / v2:h07、Qdrant 6339 / recipe_retrieval_v2_h07。
-- 检索：SiliconFlow BAAI/bge-m3 嵌入及 BAAI/bge-reranker-v2-m3 重排。
+首次运行时本机三个存储容器处于停止状态，导致一条 MySQL 连接失败及大量依赖跳过。恢复原有容器和数据后，该失败用例单独通过，随后完整复跑得到上表结果。未通过修改测试或重置数据库规避失败；环境未就绪的首次结果不作为通过结论。
 
-## 本轮清理与已验证结果
+本次包含原生工具多调用拒绝、原始参数保留与错误分类、旧模块 `python -m` 入口兼容，并同步菜数权限、禁忌食材身份哈希与多人重排合并等已有优化。具体协议边界见 [8 个工具调用用例](../tests/c3/test_native_tool_call_boundaries.py)和 [3 个入口用例](../tests/architecture/test_module_alias_entrypoints.py)。
 
-已删除旧 Qwen 按模型名自动注入推理参数的分支、旧默认模型观测名、无效 LLM_MAX_RETRIES 配置。`.env` 中百炼密钥/旧密钥备份、重复 DeepSeek 别名、未使用本地模型路径均已去除，Windows 用户级旧 DASHSCOPE_API_KEY 也已删除。API 子进程清除继承的旧提供商变量后启动，仅使用当前 LLM_* 配置。
+## 2026-10-12 真实依赖验证的阶段范围
 
-五份重复的 live/completion/deepseek/free-model/free-clarification 浏览器配置已删除。真实浏览器唯一入口为 `frontend/playwright.config.ts`，先构建再使用独立 5176 preview 服务，避免开发热刷新干扰。模拟接口 audit 配置单独保留。重启验证也合并到 `restart_audit.py`，要求显式指定本轮请求与报告路径。
+| 阶段 | 结果 | 证据与边界 |
+|---|---|---|
+| 最终三项边界修复之前：真实 HTTP | 40/40 检查通过，非 mock | [HTTP 报告](artifacts/runtime-native-fc-2026-10-12.json)：推荐、替换、幂等、并发版本保护、澄清与取消；该轮未做 HTTP 存储故障注入 |
+| 同阶段：真实浏览器 | 10 项通过，0 unexpected、0 flaky、0 skipped，约 4.8 分钟 | [浏览器报告](artifacts/runtime-browser-native-fc-2026-10-12.json)：刷新与菜单恢复、锁恢复、重连、查询回退及澄清等 |
+| 最终边界修复之后：后端回归 | 1614 passed、3 skipped、5 deselected，109.14 秒 | [修复后日志](artifacts/native-fc-boundary-fixes-backend-2026-10-12.log)；本次发布前又复跑一次，见上表 |
+| 最终边界修复之后：真实协议与推荐补验 | 原生调用 1 条，原始参数为 str；推荐 completed、3 道菜、最终 PASS、MySQL 绑定与 result_committed 交付正确，约 30.06 秒 | [真实补验](artifacts/native-fc-boundary-fixes-live-2026-10-12.json)；单样本不是 P95 或成功率统计 |
 
-| 验证 | 本轮结果 | artifacts 下的证据 |
-| --- | --- | --- |
-| 模型参数回归 | 旧分支移除前 1 失败 / 41 通过；清理后模型、配置与 preflight 55 通过 | `final-clean-model-red-2026-10-04.log` |
-| 完整非 live 后端 | 1596 通过、0 失败；3 项 Windows 符号链接权限跳过、5 deselected，1 条既有弃用警告 | `final-clean-exclusive-backend-2026-10-04.log` |
-| 前端基础 / 构建 | 80 通过；最终构建成功 310ms | `final-clean-final-frontend-2026-10-04.log`、`final-clean-verified-browser-2026-10-04.log` |
-| 真实 HTTP 全链路 | 43/43 通过，无 blocked | `final-clean-http-2026-10-04.json` |
-| 最终浏览器 10 场景 | 10/10 通过，0 失败/跳过/flaky，约 6 分钟；严格一汤四主菜核对真实源步骤 | `final-clean-verified-browser-2026-10-04.json`、`final-clean-actual-soup-source-2026-10-04.json` |
-| 重启、冷 SSE 与结果保留 | 两个本轮成单请求共 16/16 通过；先 SSE 再 GET，事件/续传/菜单/代次一致，无重执行 | `final-clean-restart-after-2026-10-04.json` |
+较早的 [原生协议记录](artifacts/runtime-native-fc-protocol-2026-10-12.json)和 [阶段汇总](artifacts/runtime-summary-2026-10-12.json)属于最终边界修复之前。阶段汇总的 `remaining_boundaries` 记录当时发现的问题，已由后续修复解决；当前状态以修复后记录与发布前回归为准。
 
-## 当前验收命令
+## 复现入口
 
-在项目根目录执行，所有新测量使用新报告名：
+需要自行复制 `.env.example` 并配置凭据、启动存储、准备已校验的固定数据。仓库不发布 `.env`、本机 Docker 配置、数据库卷、模型缓存、浏览器临时目录与普通运行日志。主部署步骤见 [README](../README.md)。
 
 ```powershell
-.venv/Scripts/python.exe -m pytest tests -m "not live" -q
-scripts/run_full_acceptance.ps1 -PreflightOnly
+uv run pytest tests -m "not live" -q
+uv run ruff check src tests scripts db
+uv run python scripts/verify_invariant_traceability.py
+powershell -ExecutionPolicy Bypass -File scripts/run_full_acceptance.ps1 -PreflightOnly
+```
+
+真实 HTTP：
+
+```powershell
 $env:NO_PROXY = "127.0.0.1,localhost"
-$env:LIVE_AUDIT_DATE = "2026-10-04"
-$env:LIVE_AUDIT_OUTPUT = "verification/artifacts/<本轮唯一名称>.json"
-.venv/Scripts/python.exe -m verification.live_chain_audit
+$env:LIVE_AUDIT_DATE = "2026-10-12"
+$env:LIVE_AUDIT_OUTPUT = "verification/artifacts/my-live-audit.json"
+uv run python -m verification.live_chain_audit
 ```
 
 前端目录：
@@ -47,29 +55,20 @@ $env:LIVE_AUDIT_OUTPUT = "verification/artifacts/<本轮唯一名称>.json"
 npm test -- --run
 npm run build
 $env:NO_PROXY = "127.0.0.1,localhost"
-$env:PLAYWRIGHT_REPORT_NAME = "<本轮唯一名称>"
+$env:PLAYWRIGHT_REPORT_NAME = "my-browser-audit"
 npm run test:e2e
 ```
 
-报告名只能包含字母、数字、下划线和连字符。真实测试创建独立会话，模型及存储均为真实服务；仅测试 SSE 断线和锁竞争时注入传输/锁故障。不要在存在有效执行租约时停止 API。
+真实验收创建独立会话并调用已配置模型，浏览器使用 `5176` 预览服务。新测量使用新报告名；浏览器报告名仅使用字母、数字、下划线和连字符。取消、版本冲突等场景的预期失败终态需要按契约判定，不能直接视为测试失败。
 
-## 历史证据
+## 2026-10-04 历史验收
 
-此前免费模型、百炼欠费、旧菜单结构误判及断线错误记录只用于追溯，不作为当前配置或完整验收结论。详情保存在交互设计文档第 7—14 节及以下原报告：
+以下记录保留用于追溯，不代替当前原生工具协议与模块规范化后的结论：
 
-- `official-deepseek-browser-2026-10-04.json`：官方 Pro 两项场景。
-- `official-deepseek-pro-fixed-soup-2026-10-04.json`：一次模型空输出按失败保存。
-- `http-commit-fault-2026-10-04.json`、`http-commit-fault-reconciled-2026-10-04.json`：真实 SQL 写入后异常、事务回滚和原请求恢复，共 17 检查。
-- `completion-cold-restart-after-2026-10-04.log`：此前冷 SSE 恢复及菜单保留。
-- `free-qwen-explicit-audit-soup-2026-10-04.json`：历史免费 Qwen 成单。
-- `completion-billing-block-2026-10-04.json`：旧百炼欠费阻塞。
+- [HTTP 43/43](artifacts/final-clean-http-2026-10-04.json)。
+- [浏览器 10 场景](artifacts/final-clean-verified-browser-2026-10-04.json)。
+- [重启与冷 SSE 16/16](artifacts/final-clean-restart-after-2026-10-04.json)。
+- [历史后端日志](artifacts/final-clean-exclusive-backend-2026-10-04.log)：1596 项通过。
+- [历史汇总](artifacts/completion-summary-2026-10-04.json)。
 
-实施与清理步骤：`docs/superpowers/plans/2026-10-04-clean-chain-acceptance.md`；交互设计：`docs/superpowers/specs/2026-09-30-mainstream-frontend-backend-interaction-design.md`。
-
-## 本轮发现和更正
-
-第一轮浏览器 7 通过 / 3 失败，保留 `final-clean-browser-2026-10-04.json`。页面意外回到新对话的具体刷新源未捕获，后续改为稳定构建预览；模型空正文与重复规划均按失败保存，已补真实 JSON 示例和明确阶段推进规则。稳定预览复跑虽 10 项 UI 检查通过，但逐道检查发现麻婆蛋羹是蒸蛋而非汤，撤回其严格四菜一汤结论。源步骤见 `final-clean-custard-source-2026-10-04.json`。分类修正与回归红/绿记录完整保留，最终验收使用 verified-browser 报告。
-
-官方说明 JSON 输出可能偶发为空，调整提示词是缓解措施；仍保留空输出拒绝和不提交假菜单：[DeepSeek JSON Output](https://api-docs.deepseek.com/guides/json_mode/)。
-
-最终完整后端使用独占验收窗口（确认无活动请求后暂停 API），避免共享 MySQL 上的后台 Outbox 线程争抢测试行。此前一次并行运行的死锁报告 `final-clean-verified-backend-2026-10-04.log` 保留，不计入通过。最终 API 已重启（8003/PID 5804）、用户前端 5174/PID 16580 正常，`/ready` 与页面均 HTTP 200，临时 5176/8004 服务已退出。完整当前汇总为 `artifacts/completion-summary-2026-10-04.json`；早期汇总另存 before-cleanup 文件。
+此前提供商故障、分类反例、事务故障注入及清理过程仍保存在历史报告与 [2026-10-04 实施记录](../docs/superpowers/plans/2026-10-04-clean-chain-acceptance.md)。历史配置、进程 ID 和一次测量的耗时不应作为当前运行状态。

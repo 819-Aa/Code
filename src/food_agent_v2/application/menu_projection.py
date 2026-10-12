@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from food_agent_v2.b3.repository import (
+from food_agent_v2.recipe_catalog.repository import (
     FixedDataRepository,
     RepositoryError,
     default_mysql_repository,

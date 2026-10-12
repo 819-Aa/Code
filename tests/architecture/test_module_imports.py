@@ -19,16 +19,16 @@ SRC = REPO_ROOT / "src"
 #: c4.mysql_repository 是会话记忆 Repository 适配器（T18），读取已提交会话边界。
 #: b2.repository 是固定档案 Repository 适配器（MC-02），只读 ready 构建的 user_profiles。
 INFRA_OWNERS = {
-    "pymysql": {"application", "b3", "c4", "b2"},
-    "redis": {"c4"},
-    "qdrant_client": {"c1"},
+    "pymysql": {"application", "recipe_catalog", "context", "health_profile"},
+    "redis": {"context"},
+    "qdrant_client": {"retrieval"},
 }
 
 #: 在线运行时包（api_app 是单文件入口，单独扫描）。
 RUNTIME_PACKAGES = [
-    "b2", "b3", "b4", "b5", "b6",
-    "c1", "c2", "c3", "c4",
-    "d1", "d2", "application",
+    "health_profile", "recipe_catalog", "health_audit", "time_scheduler", "nutrition",
+    "retrieval", "menu_planner", "agent", "context",
+    "api", "presentation", "application",
 ]
 
 
@@ -97,14 +97,24 @@ class TestInfraOwnership:
         assert violations == [], f"领域模块直接导入不属于自己的基础设施客户端: {violations}"
 
     def test_agent_workflow_package_has_no_infra_imports(self) -> None:
-        # Agent/工作流（c3）不得直接连接 MySQL/Qdrant/Redis。
-        violations = scan_package_infra_imports(SRC / "food_agent_v2" / "c3")
-        assert violations == [], f"c3 直接导入基础设施客户端: {violations}"
+        # Agent/工作流（agent / c3）不得直接连接 MySQL/Qdrant/Redis。
+        violations = scan_package_infra_imports(SRC / "food_agent_v2" / "agent")
+        assert violations == [], f"agent (c3) 直接导入基础设施客户端: {violations}"
 
     def test_api_and_d2_have_no_infra_imports(self) -> None:
         # API/SSE 与回答/前端适配层不得直接连接基础设施（含 api_app.py 单文件入口）。
         violations: list[InfraImportViolation] = []
-        for package in ("d1", "d2"):
+        for package in ("api", "presentation"):
             violations.extend(scan_package_infra_imports(SRC / "food_agent_v2" / package))
         violations.extend(scan_file_infra_imports(SRC / "food_agent_v2" / "api_app.py"))
         assert violations == [], f"API/前端适配层直接导入基础设施客户端: {violations}"
+
+    def test_semantic_and_legacy_package_aliases_share_module_identity(self) -> None:
+        import importlib
+
+        from food_agent_v2 import LEGACY_TO_SEMANTIC
+
+        for legacy, semantic in LEGACY_TO_SEMANTIC.items():
+            m_semantic = importlib.import_module(f"food_agent_v2.{semantic}")
+            m_legacy = importlib.import_module(f"food_agent_v2.{legacy}")
+            assert m_semantic is m_legacy, f"{legacy} 与 {semantic} 未共享同一模块实例"

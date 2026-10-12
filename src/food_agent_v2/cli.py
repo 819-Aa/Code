@@ -31,12 +31,12 @@ def main() -> None:
     command = sys.argv[1]
 
     if command == "data-rebuild":
-        from food_agent_v2.b1.rebuild import main as fn
+        from food_agent_v2.data_pipeline.rebuild import main as fn
 
         sys.exit(fn(sys.argv[2:]))
 
     elif command == "data-review":
-        from food_agent_v2.b1.data_review import main as fn
+        from food_agent_v2.data_pipeline.data_review import main as fn
 
         sys.exit(fn(sys.argv[2:]))
 
@@ -45,7 +45,7 @@ def main() -> None:
         import json as _json
         from pathlib import Path
 
-        from food_agent_v2.b1.quality_gates import verify_build_manifest
+        from food_agent_v2.data_pipeline.quality_gates import verify_build_manifest
 
         parser = argparse.ArgumentParser(prog="food-agent-v2 data-verify")
         parser.add_argument("--manifest", type=Path, required=True)
@@ -69,7 +69,7 @@ def main() -> None:
         import json as _json
         from pathlib import Path
 
-        from food_agent_v2.b1.database_loader import initialize_verified_fixed_data
+        from food_agent_v2.data_pipeline.database_loader import initialize_verified_fixed_data
 
         parser = argparse.ArgumentParser(prog="food-agent-v2 data-initialize")
         parser.add_argument("--manifest", type=Path, required=True)
@@ -94,7 +94,7 @@ def main() -> None:
         sys.exit(2)
 
     elif command == "qdrant-build":
-        from food_agent_v2.c1.index_builder import build_index
+        from food_agent_v2.retrieval.index_builder import build_index
 
         result = build_index()
         import json as _j
@@ -122,7 +122,7 @@ def main() -> None:
         print("and SILICONFLOW_RERANK_MODEL; no local model download is required.")
 
     elif command == "time-profiler":
-        from food_agent_v2.b1.llm_time_profiler import run
+        from food_agent_v2.data_pipeline.llm_time_profiler import run
 
         sample_arg = None
         if "--sample" in sys.argv:
@@ -173,8 +173,8 @@ def main() -> None:
         import json as _json
         from pathlib import Path
 
-        from food_agent_v2.b1.cross_domain_validator import validate
-        from food_agent_v2.b1.quality_gates import verify_build_manifest
+        from food_agent_v2.data_pipeline.cross_domain_validator import validate
+        from food_agent_v2.data_pipeline.quality_gates import verify_build_manifest
 
         parser = argparse.ArgumentParser(prog="food-agent-v2 validate-data")
         parser.add_argument("--manifest", type=Path, required=True)

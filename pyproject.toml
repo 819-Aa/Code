@@ -46,7 +46,11 @@ target-version = "py311"
 select = ["E", "F", "I", "UP", "B"]
 ignore = ["E501"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["food_agent_v2"]
+
 [tool.pytest.ini_options]
+pythonpath = ["."]
 markers = [
     "live: 真实模型/外部依赖验收测试（默认不运行，需 LLM API 可用）",
 ]

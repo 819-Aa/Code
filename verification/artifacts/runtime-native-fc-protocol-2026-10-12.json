@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-12",
+  "real_provider": true,
+  "mock": false,
+  "model": "deepseek-v4-pro",
+  "tool_call_count": 1,
+  "native_function_calling": true,
+  "parsed_action": "read_menu",
+  "arguments": {
+    "target": "current"
+  },
+  "elapsed_ms": 2346
+}

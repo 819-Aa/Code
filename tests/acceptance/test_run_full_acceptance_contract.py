@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
-import shutil
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]

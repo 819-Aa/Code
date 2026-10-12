@@ -1,0 +1,488 @@
+{
+  "config": {
+    "argv": [
+      "D:\\App\\nodejs\\node.exe",
+      "C:\\Users\\zhiyo\\Desktop\\竞赛\\program_v2\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\Users\\zhiyo\\Desktop\\竞赛\\program_v2\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/zhiyo/Desktop/竞赛/program_v2/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/zhiyo/Desktop/竞赛/program_v2/verification/artifacts/runtime-browser-native-fc-2026-10-12",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/zhiyo/Desktop/竞赛/program_v2/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\zhiyo\\Desktop\\竞赛\\program_v2\\verification\\artifacts\\runtime-browser-native-fc-2026-10-12.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 5176 --strictPort",
+      "url": "http://127.0.0.1:5176",
+      "reuseExistingServer": false,
+      "env": {
+        "VITE_API_BASE_URL": "/api"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "browser.spec.ts",
+      "file": "browser.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "首次进入为空白新对话且可选择成员",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 611,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T05:12:36.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbeac1b2decfba2c3acd-a537f6c8eefa0df4bf63",
+          "file": "browser.spec.ts",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "成功路径：仅接受 completed / result_committed，并归档至侧边栏",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21701,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T05:12:39.018Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbeac1b2decfba2c3acd-a1edd61f114351c2a1be",
+          "file": "browser.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "页面刷新默认进入空白对话，可从侧边栏恢复历史会话与已提交菜单",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20827,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T05:13:00.731Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbeac1b2decfba2c3acd-b7b20fcbb6fd71b764d1",
+          "file": "browser.spec.ts",
+          "line": 81,
+          "column": 1
+        },
+        {
+          "title": "多轮对话会话内成员固定：首轮发送后禁用参与者切换",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20620,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T05:13:21.571Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbeac1b2decfba2c3acd-6bde105ce53c7871dd4f",
+          "file": "browser.spec.ts",
+          "line": 99,
+          "column": 1
+        },
+        {
+          "title": "生成中点击停止生成能够可靠取消且不展示完成徽标",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 802,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T05:13:42.203Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbeac1b2decfba2c3acd-465fd0f856b4844464f6",
+          "file": "browser.spec.ts",
+          "line": 108,
+          "column": 1
+        },
+        {
+          "title": "SSE 中断连接后自动恢复并最终 completed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22171,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T05:13:43.021Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbeac1b2decfba2c3acd-2781e6e89e7d5d218546",
+          "file": "browser.spec.ts",
+          "line": 129,
+          "column": 1
+        },
+        {
+          "title": "浏览器最终菜单展示（真实可用）：正文与结构化菜单均可见",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 53228,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T05:14:05.203Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbeac1b2decfba2c3acd-e8c29033e7f2867b36e1",
+          "file": "browser.spec.ts",
+          "line": 147,
+          "column": 1
+        },
+        {
+          "title": "真实锁竞争：刷新后点击恢复生成，用原请求成单并与数据库一致",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 41851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T05:14:58.442Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbeac1b2decfba2c3acd-0b40554f9d1ca5ddf626",
+          "file": "browser.spec.ts",
+          "line": 160,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "clarification.spec.ts",
+      "file": "clarification.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "真实 SSE 连续失败降级轮询：待澄清停止轮询，选项续接后成单",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 76893,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SSE_DIAG {\"readyState\":0}\n"
+                    },
+                    {
+                      "text": "SSE_DIAG {\"readyState\":0}\n"
+                    },
+                    {
+                      "text": "SSE_DIAG {\"readyState\":0}\n"
+                    },
+                    {
+                      "text": "SSE_DIAG {\"readyState\":0}\n"
+                    },
+                    {
+                      "text": "SSE_DIAG {\"readyState\":0}\n"
+                    },
+                    {
+                      "text": "SSE_DIAG {\"readyState\":0}\n"
+                    },
+                    {
+                      "text": "SSE_DIAG {\"readyState\":0}\n"
+                    },
+                    {
+                      "text": "SSE_DIAG {\"readyState\":0}\n"
+                    },
+                    {
+                      "text": "SSE_DIAG {\"readyState\":0}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T05:15:40.315Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "real-poll-clarification",
+                      "contentType": "application/json",
+                      "body": "ewogICJyZXF1ZXN0X2lkcyI6IFsKICAgICJkYzMxYTc2NS1kNjM5LTQ0YTgtOGM5ZS02MDdkMmMyMDMzMzUiLAogICAgIjc0Y2Q3MjMxLTE3YmUtNGNjYS1hODc3LTdlMjM3ODFkODQ2ZSIsCiAgICAiYTFhNGUzNDMtNzNmYS00ZmI4LWE5YzktNzI3MzgyZjk5MTVkIgogIF0sCiAgInBvbGxzX2JlZm9yZV9jbGFyaWZpY2F0aW9uIjogMiwKICAicG9sbF9zdG9wcGVkIjogdHJ1ZSwKICAiZmluYWxfc3RhdHVzIjogImNvbXBsZXRlZCIsCiAgInNlc3Npb25faWQiOiAiMmMzNTExM2ItMjVmIiwKICAibWVudSI6IHsKICAgICJidWlsZF9pZCI6ICI5OGY3Y2Y1OS0yOWIyLTRjMGMtYjkzMy01YThmNmVkMGU2NjkiLAogICAgInBsYW5faWQiOiAiZjUwMGZlMzM3MGM3OTE4MmM5Y2FhZmFkNGM5MjEyYWVkMTk0YjY1ODYyMjNlZjUyODY1MjBhYWI2ZGRkYzhkZiIsCiAgICAibWVudV9oYXNoIjogIjM0ZmRmOWY5MzM5NjU4NDRjNDlkZDcyNWMwYzI3NjAyYTgyMWQzYTU0NGQ0ZjFkNmJjODExODNkYTZjNjYwZWEiLAogICAgInJlY2lwZV9pZHMiOiBbCiAgICAgIDE3MjAsCiAgICAgIDMyMCwKICAgICAgMjI4CiAgICBdLAogICAgIml0ZW1zIjogWwogICAgICB7CiAgICAgICAgInJlY2lwZV9pZCI6IDE3MjAsCiAgICAgICAgIm5hbWUiOiAi5LqU6LC35Liw55m7IgogICAgICB9LAogICAgICB7CiAgICAgICAgInJlY2lwZV9pZCI6IDMyMCwKICAgICAgICAibmFtZSI6ICLlhqznk5zlj4zosYYiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAicmVjaXBlX2lkIjogMjI4LAogICAgICAgICJuYW1lIjogIua7i+ihpeWFu+eUn+aiqCIKICAgICAgfQogICAgXQogIH0KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "95576b76c291c9797d67-a491a19d85a263d0df74",
+          "file": "clarification.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "structure.spec.ts",
+      "file": "structure.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "四菜一汤：真实五道菜、汤槽位、执行身份与刷新恢复",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23834,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T05:16:57.235Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "real-menu-and-progress",
+                      "contentType": "application/json",
+                      "body": "eyJyZXF1ZXN0X2lkIjoiNDYxYzEwYjQtZmIxNy00NWQ2LWE1NzctM2VjMzI1M2YxZTY1IiwiaXRlbXMiOlt7InJlY2lwZV9pZCI6NTI2LCJuYW1lIjoi5LuA6ZSm6JSs6I+c5rGkIn0seyJyZWNpcGVfaWQiOjE0NzEsIm5hbWUiOiLkuIrmsaToj6Doj5wifSx7InJlY2lwZV9pZCI6MTQzNiwibmFtZSI6IuS4iuaxpOWog+Wog+iPnCJ9LHsicmVjaXBlX2lkIjoxMDAxLCJuYW1lIjoi6JuL6buE6JK46IKJIn0seyJyZWNpcGVfaWQiOjEzNjEsIm5hbWUiOiLpppnokrjpuKHog7jogokifV0sImRpc2hfa2luZHMiOlsic291cCIsIm1haW4iLCJtYWluIiwibWFpbiIsIm1haW4iXSwiaW52b2NhdGlvbl9jb3VudCI6N30="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "15cbc0a9e470f55a69d6-7772b7abc07ddd8b6bbf",
+          "file": "structure.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-12T05:12:33.859Z",
+    "duration": 287656.863,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-12",
+  "mock": false,
+  "backend_regression": {
+    "passed": 1614,
+    "failed": 0,
+    "skipped": 3,
+    "deselected": 5
+  },
+  "protocol": {
+    "model": "deepseek-v4-pro",
+    "native_calls": 1,
+    "raw_argument_type": "str",
+    "action": "read_menu"
+  },
+  "ready": "ready",
+  "recommendation": {
+    "request_id": "af7dcb49-3459-49aa-9051-83c2c9d3faea",
+    "session_id": "27a1c986-7a6",
+    "status": "completed",
+    "error_code": null,
+    "recipe_count": 3,
+    "mysql_status": "completed",
+    "final_verdict": "PASS",
+    "menu_bound_to_session": true,
+    "result_committed_delivered": true,
+    "elapsed_seconds": 30.06
+  }
+}

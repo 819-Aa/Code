@@ -197,3 +197,51 @@ class TestFullHybridRetrieval:
         assert projected.taste_tags == ("家常",)
         assert projected.cuisine_tags == ()
         assert projected.scenario_tags == ()
+
+    def test_multi_person_retrieve_sorts_by_rerank_score_when_available(self, monkeypatch) -> None:
+        """Q8 回归守卫：multi_person_retrieve 合并多路结果后优先按 rerank_score 降序排列。"""
+        from food_agent_v2.c1 import RetrievalCandidate, RetrievalResult
+
+        service = _service()
+
+        def fake_retrieve(query: str, filters: RetrievalFilters, top_k: int = 50, **kwargs):
+            if "清淡" in query:
+                return RetrievalResult(
+                    retrieval_id="sub_1",
+                    request_id=None,
+                    candidates=[
+                        RetrievalCandidate(
+                            recipe_id=2,
+                            document_id="doc_2",
+                            name="清蒸鲈鱼",
+                            score=0.015,
+                            rerank_score=0.95,
+                        )
+                    ],
+                    total_candidates=1,
+                    retrieval_path="hybrid_rerank",
+                )
+            return RetrievalResult(
+                retrieval_id="shared",
+                request_id=None,
+                candidates=[
+                    RetrievalCandidate(
+                        recipe_id=1,
+                        document_id="doc_1",
+                        name="番茄炒蛋",
+                        score=0.032,
+                        rerank_score=0.60,
+                    )
+                ],
+                total_candidates=1,
+                retrieval_path="hybrid_rerank",
+            )
+
+        monkeypatch.setattr(service, "retrieve", fake_retrieve)
+        res = service.multi_person_retrieve(
+            shared_query="晚餐",
+            per_participant_prefs=[["清淡"]],
+            filters=RetrievalFilters(meal_tags=("晚餐",)),
+            top_k=5,
+        )
+        assert [c.recipe_id for c in res.candidates] == [2, 1]

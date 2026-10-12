@@ -561,3 +561,47 @@ class _EmptyLoader:
 
     def load(self, participant_user_id_mapping):
         return []
+
+
+def test_manifest_core_includes_taboo_ingredient_id_in_hash() -> None:
+    """Q13 回归守卫：manifest_core 与上下文完整性哈希必须覆盖 taboo_ingredient_id。"""
+    from food_agent_v2.c4 import EffectiveConstraint, manifest_core
+
+    ctx1 = SharedWorkflowContext(
+        request_id="req-q13",
+        session_id="sess-q13",
+        participant_refs=["p1"],
+        participant_user_id_mapping={"p1": 1},
+        current_message={"raw_text": "不吃香菜"},
+        effective_constraints=[
+            EffectiveConstraint(
+                constraint_code=None,
+                taboo_ingredient_name="香菜",
+                taboo_ingredient_id=101,
+                participant_ref="p1",
+                source_refs=[],
+                scope=ConstraintScope.TURN,
+                constraint_id="c-taboo-1",
+            )
+        ],
+    )
+    ctx2 = SharedWorkflowContext(
+        request_id="req-q13",
+        session_id="sess-q13",
+        participant_refs=["p1"],
+        participant_user_id_mapping={"p1": 1},
+        current_message={"raw_text": "不吃香菜"},
+        effective_constraints=[
+            EffectiveConstraint(
+                constraint_code=None,
+                taboo_ingredient_name="香菜",
+                taboo_ingredient_id=202,
+                participant_ref="p1",
+                source_refs=[],
+                scope=ConstraintScope.TURN,
+                constraint_id="c-taboo-1",
+            )
+        ],
+    )
+    assert manifest_core(ctx1)["constraints"][0]["taboo_ingredient_id"] == 101
+    assert ContextService._core_block_hash(ctx1) != ContextService._core_block_hash(ctx2)

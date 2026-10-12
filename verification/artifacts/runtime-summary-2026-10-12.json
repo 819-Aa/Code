@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-12",
+  "current_runtime_tested": true,
+  "fixed_data_rebuilt": false,
+  "business_code_modified": false,
+  "http_checks": {
+    "passed": 40,
+    "total": 40,
+    "blocked": []
+  },
+  "browser": {
+    "startTime": "2026-10-12T05:12:33.859Z",
+    "duration": 287656.863,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "function_calling": {
+    "date": "2026-10-12",
+    "real_provider": true,
+    "mock": false,
+    "model": "deepseek-v4-pro",
+    "tool_call_count": 1,
+    "native_function_calling": true,
+    "parsed_action": "read_menu",
+    "arguments": {
+      "target": "current"
+    },
+    "elapsed_ms": 2346
+  },
+  "frontend_unit_tests": {
+    "passed": 80
+  },
+  "frontend_build": "passed",
+  "services": {
+    "frontend": "http://127.0.0.1:5174",
+    "api": "http://127.0.0.1:8003"
+  },
+  "backend_regression": {
+    "passed": 1603,
+    "skipped": 3,
+    "deselected": 5,
+    "failed": 0,
+    "warnings": 1,
+    "duration_seconds": 109.89,
+    "log": "runtime-backend-2026-10-12.log"
+  },
+  "remaining_boundaries": [
+    {
+      "issue": "multiple_tool_calls",
+      "current_behavior": "only the first returned tool call is consumed",
+      "normal_live_scenarios_blocked": false
+    },
+    {
+      "issue": "malformed_function_arguments",
+      "current_behavior": "invalid JSON arguments are classified as MODEL_INVOCATION_FAILED by the client boundary"
+    },
+    {
+      "issue": "legacy_python_m_entrypoint",
+      "current_behavior": "python -m food_agent_v2.b1.rebuild --help fails due to missing loader get_code; canonical entrypoint works"
+    }
+  ],
+  "final_readiness": {
+    "api_http_status": 200,
+    "api_status": "ready",
+    "frontend_http_status": 200
+  }
+}

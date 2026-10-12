@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-12",
+  "scope": "pre-publication regression of current working tree",
+  "backend": {
+    "command": "python -m pytest tests -m \"not live\" -q",
+    "passed": 1614,
+    "failed": 0,
+    "skipped": 3,
+    "deselected": 5,
+    "warnings": 1,
+    "elapsed_seconds": 112.51,
+    "report": "github-publish-backend-2026-10-12.log"
+  },
+  "frontend": {
+    "files_passed": 7,
+    "tests_passed": 80,
+    "elapsed_seconds": 2.83,
+    "report": "github-publish-frontend-2026-10-12.log"
+  },
+  "build": {
+    "status": "passed",
+    "elapsed_ms": 742,
+    "report": "github-publish-build-2026-10-12.log"
+  },
+  "ruff": {
+    "command": "python -m ruff check src tests scripts db",
+    "status": "passed"
+  },
+  "traceability": {
+    "command": "python scripts/verify_invariant_traceability.py",
+    "status": "TRACEABILITY_OK"
+  },
+  "environment_issue": {
+    "initial_run": "MySQL, Redis and Qdrant containers were stopped; initial backend run is not counted as passed",
+    "resolution": "restored existing containers without resetting data; affected case passed; full suite rerun passed"
+  },
+  "live_validation": {
+    "rerun_for_this_publication": false,
+    "prior_stage_reports": [
+      "runtime-native-fc-2026-10-12.json",
+      "runtime-browser-native-fc-2026-10-12.json"
+    ],
+    "post_fix_live_report": "native-fc-boundary-fixes-live-2026-10-12.json"
+  },
+  "limitations": [
+    "Not a load test or production success-rate measurement",
+    "Real browser suite precedes the final three boundary fixes; post-fix evidence includes backend regression and one live recommendation"
+  ]
+}

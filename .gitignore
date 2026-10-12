@@ -68,3 +68,9 @@ Thumbs.db
 !/verification/artifacts/final-clean-custard-backend-2026-10-04.log
 !/verification/artifacts/final-clean-verified-backend-2026-10-04.log
 !/verification/artifacts/completion-cold-restart-after-2026-10-04.log
+
+# Native Function Calling fixes and 2026-10-12 publication checks
+!/verification/artifacts/native-fc-boundary-fixes-backend-2026-10-12.log
+!/verification/artifacts/github-publish-backend-2026-10-12.log
+!/verification/artifacts/github-publish-frontend-2026-10-12.log
+!/verification/artifacts/github-publish-build-2026-10-12.log

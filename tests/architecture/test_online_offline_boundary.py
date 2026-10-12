@@ -24,11 +24,11 @@ FORBIDDEN_B1_MODULES = {"recipe_cleaning", "ingredient_identity", "ingredient_pa
 #: 在线代码禁止直接引用离线文件。
 FORBIDDEN_FILE_RE = re.compile(r"(?:data[/\\](?:raw|processed))|\.jsonl")
 
-#: 在线运行时包（b1 属于离线数据工程，排除在扫描之外）。
+#: 在线运行时包（data_pipeline / b1 属于离线数据工程，排除在扫描之外）。
 ONLINE_PACKAGES = [
-    "b2", "b3", "b4", "b5", "b6",
-    "c1", "c2", "c3", "c4",
-    "d1", "d2", "application",
+    "health_profile", "recipe_catalog", "health_audit", "time_scheduler", "nutrition",
+    "retrieval", "menu_planner", "agent", "context",
+    "api", "presentation", "application",
 ]
 
 #: 已登记的历史边界违规 -> 消除任务。实现任务消除后必须同步删除对应条目。
@@ -58,13 +58,16 @@ def _collect_docstrings(tree: ast.AST) -> set[str]:
 
 
 def _is_forbidden_b1_import(module: str, names: tuple[str, ...]) -> bool:
-    """识别全部 b1 解析器导入形式。"""
-    if not module.startswith("food_agent_v2.b1"):
+    """识别全部 data_pipeline (b1) 解析器导入形式。"""
+    if not (
+        module.startswith("food_agent_v2.b1")
+        or module.startswith("food_agent_v2.data_pipeline")
+    ):
         return False
     parts = module.split(".")
     if len(parts) > 2:
         return parts[2] in FORBIDDEN_B1_MODULES
-    # from food_agent_v2.b1 import recipe_cleaning
+    # from food_agent_v2.b1 / data_pipeline import recipe_cleaning
     return any(name in FORBIDDEN_B1_MODULES for name in names)
 
 

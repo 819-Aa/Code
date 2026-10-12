@@ -139,14 +139,14 @@ def mysql_fixed_data_probe() -> dict[str, Any]:
 
 
 def redis_probe() -> dict[str, Any]:
-    from food_agent_v2.c4.redis_store import RedisSessionStore
+    from food_agent_v2.context.redis_store import RedisSessionStore
 
     RedisSessionStore().assert_ready()
     return {"status": "ready"}
 
 
 def qdrant_probe(build_id: str, expected_count: int) -> dict[str, Any]:
-    from food_agent_v2.c1.qdrant_client import QdrantVectorStore
+    from food_agent_v2.retrieval.qdrant_client import QdrantVectorStore
 
     store = QdrantVectorStore()
     try:
@@ -161,7 +161,7 @@ def qdrant_probe(build_id: str, expected_count: int) -> dict[str, Any]:
 
 def siliconflow_probe() -> dict[str, Any]:
     """核对 SiliconFlow embedding/rerank warmup 探测状态（只返回脱敏模型身份）。"""
-    from food_agent_v2.c1.siliconflow import warmup_status
+    from food_agent_v2.retrieval.siliconflow import warmup_status
 
     status = warmup_status()
     if not status:

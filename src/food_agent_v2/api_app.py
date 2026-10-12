@@ -20,9 +20,9 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 
-import food_agent_v2.c4
+import food_agent_v2.context
+from food_agent_v2.api import api
 from food_agent_v2.core.config import AppConfig, load_config
-from food_agent_v2.d1 import api
 
 
 def ContextService(*args, **kwargs):
@@ -47,7 +47,7 @@ async def lifespan(app: FastAPI):
     if cfg.models.rag_warmup_on_startup:
         # 预热 BGE-M3 + BGE-Reranker（文档 07 §13），首轮请求不承担冷加载
         try:
-            from food_agent_v2.c1 import warmup_models
+            from food_agent_v2.retrieval import warmup_models
             print("[V2] Model warmup: loading BGE-M3 + Reranker...")
             warmup_models()
             print("[V2] Model warmup: done")
@@ -57,9 +57,9 @@ async def lifespan(app: FastAPI):
     # P2：Qdrant 预热——连接 + 一次不改变数据的最小检索，避免首请求承担连接与
     # 客户端导入成本（设计文档 §5.6）。
     try:
-        from food_agent_v2.c1 import get_retrieval_service
+        from food_agent_v2.retrieval import get_retrieval_service
         print("[V2] Qdrant warmup: connecting + minimal retrieve...")
-        from food_agent_v2.c1.filters import RetrievalFilters
+        from food_agent_v2.retrieval.filters import RetrievalFilters
 
         get_retrieval_service().retrieve(
             "预热",
@@ -101,7 +101,7 @@ async def lifespan(app: FastAPI):
     stop_event.set()
     # P2：关闭 SiliconFlow 进程级 httpx 客户端（释放连接池）
     try:
-        from food_agent_v2.c1.siliconflow import close_siliconflow_http_client
+        from food_agent_v2.retrieval.siliconflow import close_siliconflow_http_client
         close_siliconflow_http_client()
     except Exception:
         pass
@@ -164,7 +164,7 @@ async def stream_events(request_id: str, request: Request):
     def _subscribe_notifications():
         """订阅该 request 的即时事件通知（经 C4 公共接口，不碰 Redis 私有成员）。"""
         try:
-            from food_agent_v2.c4.event_notifier import get_event_notifier
+            from food_agent_v2.context.event_notifier import get_event_notifier
             return get_event_notifier().subscribe(request_id)
         except Exception:
             return None
@@ -270,8 +270,8 @@ async def create_session(request: Request):
 
 @app.get("/v1/sessions/{session_id}")
 async def get_session(session_id: str):
-    from food_agent_v2.c4 import ContextService
-    from food_agent_v2.d1.schemas import strip_forbidden_fields
+    from food_agent_v2.api.schemas import strip_forbidden_fields
+    from food_agent_v2.context import ContextService
     c4 = ContextService()
     try:
         state = c4.get_session_state(session_id)

@@ -1,5 +1,7 @@
 # Interview Guide Enhancement Implementation Plan
 
+> 历史记录（2026-10-09）：本计划的旧指南目标文件已被删除，当前入口为[面经驱动的项目面试指南](../../interview-preparation.md)。下文仅用于追溯，不应按旧模型或 fast_path 要求继续执行。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 将现有方太健康膳食推荐 Agent 面试题库增强为兼顾快速介绍、实现深挖、异常防守和事实证据的可直接备考文档。

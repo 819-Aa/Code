@@ -8,7 +8,7 @@ import ast
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-B3 = REPO_ROOT / "src" / "food_agent_v2" / "b3"
+B3 = REPO_ROOT / "src" / "food_agent_v2" / "recipe_catalog"
 
 _RUNTIME_FILES = (
     B3 / "recipe_views.py",
@@ -23,7 +23,11 @@ class TestB3NeverParsesRaw:
             tree = ast.parse(py.read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.ImportFrom) and node.module:
-                    if "ingredient_parser" in node.module or "food_agent_v2.b1" in node.module:
+                    if (
+                        "ingredient_parser" in node.module
+                        or "food_agent_v2.b1" in node.module
+                        or "food_agent_v2.data_pipeline" in node.module
+                    ):
                         raise AssertionError(f"{py.name} 导入解析器: {node.module}")
 
     def test_no_data_file_references(self) -> None:

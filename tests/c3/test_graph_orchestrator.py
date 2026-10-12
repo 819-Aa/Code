@@ -3762,3 +3762,94 @@ def test_d2_second_health_revision_rejected_by_gate():
     )
     assert res.allowed is False
     assert res.error_code == "HEALTH_REVISION_BUDGET_EXCEEDED"
+
+
+def test_agent_decision_native_function_calling_tool_calls():
+    """原生 OpenAI Function Calling: _decide_next_action 注入 tools Schema 并从 tool_calls 解析 AgentAction。"""
+    class FunctionCallingModel:
+        def __init__(self):
+            self.received_tools = None
+
+        def invoke(self, role, system_prompt, user_message, tools=None, response_format=None, timeout_seconds=None):
+            self.received_tools = tools
+            return {
+                "content": "",
+                "tool_calls": [
+                    {
+                        "id": "call_audit_001",
+                        "name": "audit_recipe_health",
+                        "arguments": {
+                            "candidate_recipe_ids": [101, 102],
+                            "evidence_refs": ["retrieval:2"],
+                            "summary": "对检索到的 2 道候选菜谱执行健康审核",
+                        },
+                    }
+                ],
+            }
+
+    model = FunctionCallingModel()
+    orchestrator = LangGraphRecommendationOrchestrator(llm=model)
+    policy = AgentPolicy()
+    exec_ctx = {
+        "known_candidates": {101, 102},
+        "known_evidence": {"retrieval:2"},
+    }
+    action = orchestrator._decide_next_action(
+        {"observations": [], "execution_context": exec_ctx},
+        policy,
+    )
+
+    assert model.received_tools is not None
+    assert len(model.received_tools) == 8
+    tool_names = {t["function"]["name"] for t in model.received_tools}
+    assert tool_names == {a.value for a in ActionType}
+
+    assert action.action == ActionType.AUDIT_RECIPE_HEALTH
+    assert action.arguments == {"candidate_recipe_ids": [101, 102]}
+    assert action.evidence_refs == ["retrieval:2"]
+    assert action.summary == "对检索到的 2 道候选菜谱执行健康审核"
+
+    gate_res = policy.validate_action_gate(action, exec_ctx)
+    assert gate_res.allowed is True
+
+
+def test_agent_decision_invalid_tool_call_name_fails_closed():
+    """原生 Function Calling 返回未授权工具名时，显式触发 MODEL_ACTION_SCHEMA_INVALID fail-closed。"""
+    class HallucinatedToolCallModel:
+        def invoke(self, role, system_prompt, user_message, tools=None, **kwargs):
+            return {
+                "content": "",
+                "tool_calls": [
+                    {
+                        "id": "call_bad_001",
+                        "name": "invent_recipe",
+                        "arguments": {"name": "虚构菜"},
+                    }
+                ],
+            }
+
+    import pytest
+    orchestrator = LangGraphRecommendationOrchestrator(llm=HallucinatedToolCallModel())
+    with pytest.raises(Exception) as exc_info:
+        orchestrator._decide_next_action({"observations": [], "execution_context": {}}, AgentPolicy())
+    assert getattr(exc_info.value, "error_code", None) == "MODEL_ACTION_SCHEMA_INVALID"
+
+
+def test_combine_nutritional_menu_unauthorized_dish_count_change_rejected_by_gate():
+    """Q22 回归守卫：禁止模型未经用户澄清确认擅自通过 combine_nutritional_menu 修改请求菜数。"""
+    policy = AgentPolicy()
+    combine_act = AgentAction(
+        action=ActionType.COMBINE_NUTRITIONAL_MENU,
+        arguments={"dish_count": 2},
+        evidence_refs=["health_evaluation:5"],
+    )
+    res = policy.validate_action_gate(
+        combine_act,
+        execution_context={
+            "health_evaluated": True,
+            "known_evidence": {"health_evaluation:5"},
+            "requested_dish_count": 5,
+        },
+    )
+    assert res.allowed is False
+    assert res.error_code == "UNAUTHORIZED_DISH_COUNT_CHANGE"

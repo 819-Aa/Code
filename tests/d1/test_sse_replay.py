@@ -151,6 +151,7 @@ class TestSseReplay:
     def test_thought_node_and_tool_trace_privacy_blocked(self) -> None:
         """R05 隐私防御：thought_node 与 tool_trace 包含禁止敏感字段时 fail-closed。"""
         import pytest
+
         from food_agent_v2.d1 import SensitiveDataBlocked
 
         rid = _unique("r")

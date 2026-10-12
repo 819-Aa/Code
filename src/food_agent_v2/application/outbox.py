@@ -43,7 +43,7 @@ class OutboxDispatcher:
 
     def _d1(self):
         if self._d1_api is None:
-            from food_agent_v2.d1 import api as d1_api
+            from food_agent_v2.api import api as d1_api
             self._d1_api = d1_api
         return self._d1_api
 

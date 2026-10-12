@@ -19,7 +19,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, field_validator
 
-from food_agent_v2.b1.schemas import (
+from food_agent_v2.data_pipeline.schemas import (
     SOURCE_BYTE_SIZE,
     SOURCE_ENCODING,
     SOURCE_ID,
